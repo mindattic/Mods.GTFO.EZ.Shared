@@ -401,7 +401,16 @@ internal static class InfiniteSync
         }
         PendingAt[bit] = Time.unscaledTime;
         PendingOn[bit] = on;
-        NetworkAPI.InvokeEvent(RequestEvent, new Request { Version = SharedOwner.ProtocolVersion, Key = bit, On = (byte)(on ? 1 : 0) }, master);
+        try
+        {
+            NetworkAPI.InvokeEvent(RequestEvent, new Request { Version = SharedOwner.ProtocolVersion, Key = bit, On = (byte)(on ? 1 : 0) }, master);
+        }
+        catch (Exception)
+        {
+            // Never sent: nothing to wait for (the caller tells the user it's only theirs).
+            PendingAt[bit] = -100f;
+            throw;
+        }
         InfiniteToggles.Show($"{InfiniteToggles.Name(key)}: {InfiniteToggles.OnOff(on)} - requested from the host...");
     }
 
