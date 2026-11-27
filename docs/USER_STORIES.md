@@ -23,7 +23,7 @@ _Nothing recorded yet._
 |---|---|---|---|---|---|
 | GES-T1 | 2026-10-20 | docs | closed | Start the permanent ticket log in the workflow database | — |
 | GES-T2 | 2026-10-20 | docs | closed | Publish GTFO.EZ.Shared docs to GitHub Pages via the shared Agency DocFX pipeline: run adopt-docs-site.ps1 (README.md as home page, docs/*.md as articles, API reference only where the code builds in CI), enable Pages with build_type=workflow, set the repo homepage URL, retire tools/build-readme.ps1 and README.htm, confirm the docs Actions run is green and https://mindattic.github.io/GTFO.EZ.Shared/ returns 200. Depends on MAT-T8. | .github/workflows/docs.yml |
-| GES-T3 | 2026-10-20 | chore | open | Bug hunt: run an exhaustive /bughunt over the whole repo and fix every real bug found (each fix under its own fix ticket), then hunt again; close this only when a full pass finds nothing | user request 2026-10-20: approved repo sweep gap-fill |
+| GES-T3 | 2026-10-20 | chore | closed | Bug hunt: run an exhaustive /bughunt over the whole repo and fix every real bug found (each fix under its own fix ticket), then hunt again; close this only when a full pass finds nothing | e42845204bb3ec7dc8e7c2707b2c6a875c4d99d7 |
 | GES-T4 | 2026-10-21 | chore | closed | Add docs | — |
 | GES-T5 | 2026-10-24 | docs | closed | Update USER_STORIES.md | — |
 | GES-T6 | 2026-10-24 | feature | closed | Insert/Delete toggle announcements always log to the console too, not just as a fallback when the event-log message fails | InfiniteToggles.cs |
@@ -36,3 +36,9 @@ _Nothing recorded yet._
 | GES-T13 | 2026-11-06 | fix | closed | Infinite ammo: turning it on should top off all ammo first, and it should also cover throwables (grenades) and tool ammo | 62cb97a |
 | GES-T14 | 2026-11-06 | fix | closed | Infinite toggles' team sync: confirm through the host before announcing 'whole team' (warn when the host has no sync / a peer is missing it), no permanent latch-off on one NetworkAPI error, always-on host heartbeat + state on join, per-toggle grace, owner chosen by highest ProtocolVersion not fixed mod order, protocol version in messages | 39b34a4 |
 | GES-T15 | 2026-11-10 | chore | closed | Crash recovery: commit the command-catalog sync (.agent/commands/*.md) and regenerated docs/USER_STORIES.md left uncommitted by the session crash | — |
+| GES-T16 | 2026-11-24 | fix | wont-do | Hunt the whole repo for real bugs with no time limit and fix every confirmed one | portfolio reset: open-ended bughunt loop, no concrete defect |
+| GES-T17 | 2026-11-26 | fix | closed | InfiniteSync.Pressed marks a client press pending before sending to the host; if the send throws, the press stays pending and a second false 'host doesn't have team sync' message follows | e428452 |
+| GES-T18 | 2026-11-27 | feature | open | The shared source the four mods compile is one pinned, documented version | — |
+| GES-T19 | 2026-11-27 | feature | open | Every mod pins Shared HEAD and the CHANGELOG and README describe that version | — |
+| GES-T20 | 2026-11-27 | chore | open | Move external/GTFO.EZ.Shared in Mods.GTFO.EZ, AbsurdWeapons, AbsurdItems and AbsurdMoves from 39b34a4 to Shared HEAD (e428452, GES-T17 fix) and build each with build.ps1, before the v22 family release (G.EZ-T143) | — |
+| GES-T21 | 2026-11-27 | docs | open | Release the CHANGELOG Unreleased section as 22.0.0 with the family release and confirm README's file table and SharedOwner.ProtocolVersion note match the code | — |
