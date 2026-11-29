@@ -1,0 +1,59 @@
+{
+  "$schema": "https://raw.githubusercontent.com/mindattic/MindAttic.Agency/main/shared/brochure/brochure.schema.json",
+  "name": "GTFO.EZ.Shared",
+  "kind": "library",
+  "tagline": "One copy of the code four GTFO mods must agree on.",
+  "summary": "GTFO.EZ.Shared is the C# source the GTFO.EZ family compiles in from a git submodule: shared hotkeys, team-synced infinite health and ammo, on-screen messages and safe network events, with no extra DLL for players to install.",
+  "pitchTitle": "Shared behaviour without a shared DLL",
+  "pitch": [
+    "GTFO.EZ, GTFO.EZ.AbsurdWeapons, GTFO.EZ.AbsurdMoves and GTFO.EZ.AbsurdItems each work on their own, and players often run all four. That raises awkward questions: which mod answers the Insert key, how does one mod read another's settings, and how does a toggle reach every player in the lobby?",
+    "GTFO.EZ.Shared answers them once. Each mod pulls the repo in as a git submodule and compiles the files it needs straight into its own assembly. Every type is `internal`, so each copy stays private to its mod, and the copies coordinate at runtime instead of colliding.",
+    "The result for players is simple: install any mix of the family and the shared keys toggle exactly once, the whole team gets the same state, and there is never a separate library package to keep in step."
+  ],
+  "audience": [
+    { "title": "GTFO.EZ family maintainers", "text": "Change shared behaviour in one place, then move each mod's submodule pointer when it is ready." },
+    { "title": "BepInEx IL2CPP mod authors", "text": "A small, readable example of mods that coexist safely: owner election, cross-mod settings reads and throw-proof GTFO-API events." },
+    { "title": "Players of the family", "text": "Nothing to install or configure; it is why several family mods together still behave like one." }
+  ],
+  "features": [
+    { "title": "Owner election", "text": "`SharedOwner` picks the one loaded copy that answers shared keys: the highest `ProtocolVersion` wins, with a fixed mod order breaking ties. A mod switched off counts as not installed." },
+    { "title": "Cross-mod settings", "text": "`SharedOwner.IsActive(guid)` and `SharedOwner.TryGetSetting<T>(...)` let one mod check whether another is loaded and switched on, and read its config." },
+    { "title": "Team-wide infinite health and ammo", "text": "**Insert** and **Delete** go to the host, which broadcasts the team's state over GTFO-API. Every game protects the players it owns, bots included." },
+    { "title": "Honest sync messages", "text": "A client's press says it was requested until the host confirms it for the whole team, and announcements name any teammate whose mod is missing or on another protocol version." },
+    { "title": "Everything topped off", "text": "Infinite ammo fills every magazine in the backpack, keeps grenades, tools and placed sentries full, and makes spending ammo cost nothing while it is on." },
+    { "title": "One message API", "text": "`MessageHelper.Show(text, MessageType.Warden | EventLog | Center | Subtitle, seconds)` puts a message wherever it fits on the local player's screen." },
+    { "title": "Network events that can't throw", "text": "`RemoteEvents.Register<T>(name, handler)` wraps a GTFO-API event so an exception never escapes into the game's own packet handling." },
+    { "title": "Kits as consumables", "text": "`KitLoot` turns consumable loot into small kits for GTFO.EZ.AbsurdItems' *Consumables Are Kits* option." }
+  ],
+  "stepsTitle": "How a mod uses it",
+  "steps": [
+    { "title": "Add the submodule", "text": "Each mod keeps this repo at `external/GTFO.EZ.Shared`." },
+    { "title": "Link the files", "text": "Linked `<Compile>` items in the mod's `.csproj` pull in only the files it uses, shown under `Shared\\` in the IDE." },
+    { "title": "Build as usual", "text": "The shared code lands inside the mod's own DLL. Players install one mod, not two." },
+    { "title": "Move the pointer", "text": "After a shared change is pushed, each mod pulls the submodule to the new commit, rebuilds and commits the pointer." }
+  ],
+  "quickstart": {
+    "title": "Add it to a mod",
+    "text": "Then link the files you need into your plugin project and reference GTFO-API for the networked pieces.",
+    "lang": "shell",
+    "code": "git submodule add https://github.com/mindattic/Mods.GTFO.EZ.Shared.git external/GTFO.EZ.Shared\ngit submodule update --init"
+  },
+  "stack": ["C#", ".NET 6", "BepInEx 6 IL2CPP", "GTFO-API", "Git submodule"],
+  "ecosystem": {
+    "title": "The glue of the GTFO.EZ family",
+    "text": "GTFO.EZ.Shared ships inside every family mod rather than beside them. It is on the family's major-only `vN` version scheme, and the v22 family release pins all four mods to the same Shared commit.",
+    "related": [
+      { "name": "Mods.GTFO.EZ", "text": "The core easy-mode mod" },
+      { "name": "Mods.GTFO.EZ.AbsurdItems", "text": "Compiles in KitLoot for kit loot" },
+      { "name": "Mods.GTFO.EZ.AbsurdWeapons", "text": "Eighteen new weapons" },
+      { "name": "Mods.GTFO.EZ.AbsurdMoves", "text": "New movement abilities" }
+    ]
+  },
+  "status": {
+    "stage": "Active",
+    "headline": "Team sync built; pinning one version for v22",
+    "text": "Host-confirmed team toggles and team-wide health and ammo are in. The milestone is one pinned, documented commit that all four family mods compile in their v22 release.",
+    "milestone": "Shared source v22: a CHANGELOG 22.0.0 section, and every family mod pinned to the same commit at the v22 release."
+  },
+  "callToAction": "Read the shared source"
+}
