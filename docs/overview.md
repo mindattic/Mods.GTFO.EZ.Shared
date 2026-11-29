@@ -1,0 +1,59 @@
+# GTFO.EZ.Shared
+
+The source the GTFO.EZ family compiles in: GTFO.EZ, GTFO.EZ.AbsurdWeapons, GTFO.EZ.AbsurdMoves and
+GTFO.EZ.AbsurdItems. It isn't a separate DLL or package. Each mod pulls this repo in as a git
+submodule and compiles the files it needs straight into its own assembly, so players install
+nothing extra. (GTFO.CrashTestDummies used to compile in `SharedOwner.cs`/`InfiniteToggles.cs`/
+`MessageHelper.cs` for its own Insert/Delete toggle; it dropped the feature, and this submodule
+with it, in its v17 - out of scope for a mod whose job is spawning test targets.)
+
+## Files
+
+| File | What it is | Compiled by |
+|---|---|---|
+| `SharedOwner.cs` | With several of the mods installed, picks the one that answers shared keys (the copy with the highest `SharedOwner.ProtocolVersion`, read off each loaded copy; ties go to the first installed of GTFO.EZ, GTFO.EZ.AbsurdWeapons, GTFO.EZ.AbsurdMoves, GTFO.EZ.AbsurdItems). Bump `ProtocolVersion` on any change to the shared code's behaviour or messages and holds state every copy must agree on once for the whole game process. A mod whose master switch (`[0. Mod] Enabled`) is off counts as not installed. `SharedOwner.IsActive(guid)` and `SharedOwner.TryGetSetting<T>(...)` let one mod check another. | GTFO.EZ, its Absurd companions |
+| `InfiniteToggles.cs` | Insert / Delete: infinite health and ammo (both guns, the tool, placed sentries, grenades and other consumables; magazines topped off when it comes on) for the whole team, whoever presses it - synced through the host over GTFO-API, announced in everyone's event log and always in the console too. A client's press says "requested from the host..." until the host's broadcast confirms it "for the whole team"; no answer within 2 s means the host has no team sync and only the presser has it. Announcements name teammates whose mod is missing or on another `ProtocolVersion` ("except Bob"). Needs GTFO-API and `RemoteEvents.cs`. | GTFO.EZ, its Absurd companions |
+| `MessageHelper.cs` | On-screen messages for the local player: `MessageHelper.Show(text, MessageType.Warden \| EventLog \| Center \| Subtitle, seconds)`. | GTFO.EZ, its Absurd companions |
+| `RemoteEvents.cs` | `RemoteEvents.Register<T>(name, handler)`: a GTFO-API network event whose handler can't throw (an exception escaping one would hand GTFO-API's packet to the game's own receive). Needs GTFO-API. | GTFO.EZ, its Absurd companions |
+| `KitLoot.cs` | Kits as consumables (GTFO.EZ.AbsurdItems' *Consumables Are Kits*, with Loot Mix's Hand Grenades and Stim Packs as extras). | GTFO.EZ.AbsurdItems |
+
+Every file is `internal` in namespace `MindAttic.GTFO.Shared`, so each mod's copy stays private to
+its own assembly. Copies in different mods coordinate at runtime through `SharedOwner`.
+
+## Using it in a mod
+
+Each mod has this repo at `external/GTFO.EZ.Shared`:
+
+```
+git submodule add https://github.com/mindattic/GTFO.EZ.Shared.git external/GTFO.EZ.Shared
+```
+
+and links the files it uses into its plugin project (`src/<Mod>/<Mod>.csproj`):
+
+```xml
+<ItemGroup>
+  <Compile Include="..\..\external\GTFO.EZ.Shared\SharedOwner.cs" Link="Shared\SharedOwner.cs" />
+  <Compile Include="..\..\external\GTFO.EZ.Shared\InfiniteToggles.cs" Link="Shared\InfiniteToggles.cs" />
+  <Compile Include="..\..\external\GTFO.EZ.Shared\MessageHelper.cs" Link="Shared\MessageHelper.cs" />
+  <Compile Include="..\..\external\GTFO.EZ.Shared\RemoteEvents.cs" Link="Shared\RemoteEvents.cs" />
+</ItemGroup>
+<!-- InfiniteToggles.cs syncs over GTFO-API (installed with BepInExPack_GTFO). -->
+<ItemGroup>
+  <Reference Include="$(BepInEx)\plugins\GTFO-API.dll" Private="false" />
+</ItemGroup>
+```
+
+Clone a mod with `git clone --recurse-submodules`, or run `git submodule update --init` in an
+existing clone.
+
+## Changing shared code
+
+Change it here, commit and push. Then in each mod, move the submodule to the new commit
+(`git -C external/GTFO.EZ.Shared pull origin main`), rebuild, and commit the updated submodule
+pointer. A mod keeps building against the commit it points at until then.
+
+## Versioning
+
+On the same `vN` scheme as the GTFO.EZ family (major-only bumps, no minor/patch - there's no
+Thunderstore package here to need the strict `x.y.z` form). `CHANGELOG.md` headers use the short
+`vN` form, same as every other GTFO.* repo. Current: v17.
