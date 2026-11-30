@@ -7,6 +7,11 @@ nothing extra. (GTFO.CrashTestDummies used to compile in `SharedOwner.cs`/`Infin
 `MessageHelper.cs` for its own Insert/Delete toggle; it dropped the feature, and this submodule
 with it, in its v17 - out of scope for a mod whose job is spawning test targets.)
 
+## Scope
+
+The complete product, every feature built or still to come, is written down in [SPEC.md](SPEC.md), with each
+story tied to its ticket. The current finish line, and what it takes to reach it, is [RELEASE.md](RELEASE.md).
+This library's current milestone is its last: once it is reached, the product is finished.
 ## Files
 
 | File | What it is | Compiled by |

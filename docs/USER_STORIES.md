@@ -41,4 +41,11 @@ _Nothing recorded yet._
 | GES-T18 | 2026-11-27 | feature | open | The shared source the four mods compile is one pinned, documented version | — |
 | GES-T19 | 2026-11-27 | feature | open | Every mod pins Shared HEAD and the CHANGELOG and README describe that version | — |
 | GES-T20 | 2026-11-27 | chore | open | Move external/GTFO.EZ.Shared in Mods.GTFO.EZ, AbsurdWeapons, AbsurdItems and AbsurdMoves from 39b34a4 to Shared HEAD (e428452, GES-T17 fix) and build each with build.ps1, before the v22 family release (G.EZ-T143) | — |
-| GES-T21 | 2026-11-27 | docs | open | Release the CHANGELOG Unreleased section as 22.0.0 with the family release and confirm README's file table and SharedOwner.ProtocolVersion note match the code | — |
+| GES-T21 | 2026-11-27 | docs | open | Release the CHANGELOG Unreleased section as 22.0.0 with the family release and confirm docs/overview.md file table and SharedOwner.ProtocolVersion note match the code | — |
+| GES-T22 | 2026-11-29 | feature | closed | Replace the README-rendered GitHub Page with a marketing brochure (.github/brochure.json, shared Agency generator, MAT-T356) | 9fe8dfb |
+| GES-T23 | 2026-11-29 | chore | closed | README.md becomes the standard short pointer to the repo's MindAttic docs wiki page; its full content moves to docs/overview.md, the wiki front page (MAT-T355) | — |
+| GES-T24 | 2026-11-30 | feature | closed | Built: the source the four GTFO.EZ mods compile in, with the team infinite toggles | built: docs/overview.md; compiled into the four family mods as external/GTFO.EZ.Shared |
+| GES-T25 | 2026-11-30 | feature | closed | Built: Insert and Delete sync through the host for the whole team | built: 07d78df, 62cb97a, 39b34a4, e428452 |
+| GES-T26 | 2026-11-30 | feature | closed | Built: one copy of the shared code runs however many family mods are installed | built: docs/overview.md; compiled into the four family mods as external/GTFO.EZ.Shared |
+| GES-T27 | 2026-11-30 | feature | closed | As a mod author, I want the shared code compiled into each mod from the git submodule, so that there is no extra DLL to install | built: docs/overview.md; compiled into the four family mods as external/GTFO.EZ.Shared |
+| GES-T28 | 2026-11-30 | feature | closed | As a mod author, I want the installed mod with the highest SharedOwner.ProtocolVersion to own the shared features, so that two mods never run them twice | built: cf1d02f, 39b34a4 (owner = highest protocol version) |

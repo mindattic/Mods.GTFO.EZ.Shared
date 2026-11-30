@@ -1,0 +1,68 @@
+---
+layer: spec
+status: living
+---
+# Mods.GTFO.EZ.Shared — Product specification
+
+> The complete product, written down before it is built (owner, 2026-11-30, MAT-T360). Every epic, feature and
+> story the finished product will have is listed here, built or not. The ticket tree mirrors this file one to one:
+> every ID below is a ticket. Nothing gets built unless it is here, and anything taken out of here is closed wont-do
+> in the tree. `docs/RELEASE.md` says which part of this the current milestone delivers.
+
+## 1. Product definition
+GTFO.EZ.Shared is the source the four GTFO.EZ family mods (GTFO.EZ, AbsurdWeapons, AbsurdItems, AbsurdMoves) compile
+in as a git submodule: the team infinite health and ammo toggles that sync through the host, and the owner logic
+that makes one copy run however many family mods are installed. It is not shipped on its own. The finished product
+is one pinned, documented version (v22) that all four mods compile in their v22 release.
+
+## 2. Scope boundary
+### 2.1 In the product
+- Insert/Delete team toggles synced and confirmed through the host.
+- One-copy ownership by the highest `SharedOwner.ProtocolVersion`.
+- One pinned, documented version consumed by all four mods.
+### 2.2 Never in the product
+- New shared features.
+- Packaging it as a DLL or a Thunderstore package.
+- GTFO.CrashTestDummies or GTFO.SkipDrop adopting it.
+- Open-ended bug hunts or soaks.
+
+## 3. Users and roles
+- **Mod authors (the four family repos):** compile it in from `external/GTFO.EZ.Shared` and move the pin.
+- **Players:** see its toggles as whole-team effects announced in the event log.
+
+## 4. Requirements
+
+### E1. Shared family source — GES-T24 — built
+#### F1.1 Team infinite toggles — GES-T25 — built
+- **S1.1.1 Infinite health protects the whole team** — GES-T12 — built. Evidence: 07d78df.
+- **S1.1.2 Infinite ammo fills and keeps everything full** — GES-T13 — built. Evidence: 62cb97a.
+- **S1.1.3 Team sync confirms through the host** — GES-T14 — built. Evidence: 39b34a4.
+  Acceptance: Given a client press, when the host answers, then "whole team" is announced; with no answer in 2 s, only the presser has it and is told why.
+- **S1.1.4 A failed send drops the pending press** — GES-T17 — built. Evidence: e428452.
+
+#### F1.2 One shared copy — GES-T26 — built
+- **S1.2.1 Compiled-in submodule** — GES-T27 — built
+- **S1.2.2 Newest copy owns** — GES-T28 — built
+  Acceptance: Given two family mods installed, when the game loads, then only the copy with the highest protocol version runs the shared features.
+
+### E2. Shared source v22 — GES-T18 — MS-64
+#### F2.1 Every mod pins one documented version — GES-T19 — MS-64
+- **S2.1.1 Move every mod's pin to Shared HEAD** — GES-T20 — MS-64
+  Acceptance: Given GTFO.EZ, AbsurdWeapons, AbsurdItems and AbsurdMoves, when built with `build.ps1`, then each pins e428452 (or later) instead of 39b34a4.
+- **S2.1.2 Release the changelog as 22.0.0 and check the docs** — GES-T21 — MS-64
+  Acceptance: Given the family release, when it ships, then CHANGELOG's Unreleased section is 22.0.0 and `docs/overview.md` matches the code.
+
+## 5. Non-functional requirements
+- Compiles into IL2CPP BepInEx plugins; messages carry a protocol version; no session-long latch-off on one GTFO-API error.
+
+## 6. Interfaces and dependencies
+- **Consumed by:** Mods.GTFO.EZ, Mods.GTFO.EZ.AbsurdWeapons, Mods.GTFO.EZ.AbsurdItems, Mods.GTFO.EZ.AbsurdMoves.
+- **Required by:** G.EZ-T143 (the v22 family release) requires GES-T20.
+
+## 7. Release sequence
+1. **MS-64 — Shared source v22** (active): E2. This is the finished product.
+
+## 8. Change log
+| Date | Change to scope | Ticket |
+|---|---|---|
+| 2026-11-30 | Specification written from overview, BIBLE, RELEASE, code and ticket history | MAT-T399 |
