@@ -10,6 +10,8 @@ status: living
 > in the tree. `docs/RELEASE.md` says which part of this the current milestone delivers.
 
 ## 1. Product definition
+In `docs/ECOSYSTEM.md` (the workspace's source), this repo is the engine kit that owns the GTFO.EZ family's common code (the `Mods.*.Shared` row of the platform table): the four family mods compile its pinned source.
+
 GTFO.EZ.Shared is the source the four GTFO.EZ family mods (GTFO.EZ, AbsurdWeapons, AbsurdItems, AbsurdMoves) compile
 in as a git submodule: the team infinite health and ammo toggles that sync through the host, and the owner logic
 that makes one copy run however many family mods are installed. It is not shipped on its own. The finished product
@@ -56,6 +58,7 @@ is one pinned, documented version (v22) that all four mods compile in their v22 
 - Compiles into IL2CPP BepInEx plugins; messages carry a protocol version; no session-long latch-off on one GTFO-API error.
 
 ## 6. Interfaces and dependencies
+- **Platform (per `docs/ECOSYSTEM.md`):** it is the platform owner for GTFO.EZ common code; shipping: through the family release (G.EZ-T143 requires GES-T20 and GES-T21); the plan: MindAttic.Tickets.
 - **Consumed by:** Mods.GTFO.EZ, Mods.GTFO.EZ.AbsurdWeapons, Mods.GTFO.EZ.AbsurdItems, Mods.GTFO.EZ.AbsurdMoves.
 - **Required by:** G.EZ-T143 (the v22 family release) requires GES-T20.
 
@@ -66,3 +69,4 @@ is one pinned, documented version (v22) that all four mods compile in their v22 
 | Date | Change to scope | Ticket |
 |---|---|---|
 | 2026-11-30 | Specification written from overview, BIBLE, RELEASE, code and ticket history | MAT-T399 |
+| 2026-11-30 | MAT-T462 source-to-sea pass: 0 renamed, 0 buckets dissolved, 0 requires added here (G.EZ-T143 now requires GES-T21 too), 0 platform re-points | MAT-T474 |
