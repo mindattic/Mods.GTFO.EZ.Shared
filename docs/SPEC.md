@@ -69,4 +69,4 @@ is one pinned, documented version (v22) that all four mods compile in their v22 
 | Date | Change to scope | Ticket |
 |---|---|---|
 | 2026-11-30 | Specification written from overview, BIBLE, RELEASE, code and ticket history | MAT-T399 |
-| 2026-11-30 | MAT-T462 source-to-sea pass: 0 renamed, 0 buckets dissolved, 0 requires added here (G.EZ-T143 now requires GES-T21 too), 0 platform re-points | MAT-T474 |
+| 2026-11-30 | MAT-T462 single-source pass: 0 renamed, 0 buckets dissolved, 0 requires added here (G.EZ-T143 now requires GES-T21 too), 0 platform re-points | MAT-T474 |
