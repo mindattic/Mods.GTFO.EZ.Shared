@@ -47,12 +47,19 @@ is one pinned, documented version (v22) that all four mods compile in their v22 
 - **S1.2.2 Newest copy owns** — GES-T28 — built
   Acceptance: Given two family mods installed, when the game loads, then only the copy with the highest protocol version runs the shared features.
 
+#### F1.3 Family messages and safe events — GES-T34 — built
+- **S1.3.1 One message API** — GES-T35 — built. Evidence: bf30b4d (`MessageHelper.cs`).
+- **S1.3.2 Throw-safe network events** — GES-T36 — built. Evidence: 7cb08ed (`RemoteEvents.cs`).
+
 ### E2. Shared source v22 — GES-T18 — MS-64
 #### F2.1 Every mod pins one documented version — GES-T19 — MS-64
 - **S2.1.1 Move every mod's pin to Shared HEAD** — GES-T20 — MS-64
   Acceptance: Given GTFO.EZ, AbsurdWeapons, AbsurdItems and AbsurdMoves, when built with `build.ps1`, then each pins e428452 (or later) instead of 39b34a4.
 - **S2.1.2 Release the changelog as 22.0.0 and check the docs** — GES-T21 — MS-64
   Acceptance: Given the family release, when it ships, then CHANGELOG's Unreleased section is 22.0.0 and `docs/overview.md` matches the code.
+- **S2.1.3 KitLoot leaves Shared (debt)** — GES-T33 — MS-64. Only AbsurdItems compiles it; it moves there (GAI-T63)
+  before the pins move.
+- **Membrane: the pin and the docs say the same version** — GES-T38 — MS-64.
 
 #### F2.2 Family config and sound plumbing — GES-T29 — MS-64
 - **S2.2.1 Config defaults migrate once** — GES-T30 — MS-64
@@ -65,6 +72,8 @@ is one pinned, documented version (v22) that all four mods compile in their v22 
 - **S2.2.3 Game sounds and loops** — GES-T32 — MS-64
   Acceptance: Given an event name, `GameSounds.Play` plays it (a "2D" event only for the local player; a failing event
   warned once); `LoopSoundSet` keeps a loop running while touched and stops it shortly after; the mod only ticks it.
+
+- **Membrane: the consumed shared source is one thing** — GES-T37 — MS-64. The pinned, documented HEAD carries F2.2.
 
 ## 5. Non-functional requirements
 - Compiles into IL2CPP BepInEx plugins; messages carry a protocol version; no session-long latch-off on one GTFO-API error.
@@ -83,3 +92,4 @@ is one pinned, documented version (v22) that all four mods compile in their v22 
 | 2026-11-30 | Specification written from overview, BIBLE, RELEASE, code and ticket history | MAT-T399 |
 | 2026-11-30 | MAT-T462 single-source pass: 0 renamed, 0 buckets dissolved, 0 requires added here (G.EZ-T143 now requires GES-T21 too), 0 platform re-points | MAT-T474 |
 | 2026-11-30 | Build-up comb of Mods.GTFO.EZ.AbsurdMoves (MAT-T484) pulled forward F2.2 (GES-T29 to T32): config defaults, host values and sounds were copied into each family mod | GES-T29 |
+| 2026-11-30 | Build-up comb (MAT-T484): F1.3 messages and network events filed as built (GES-T34 to T36); debt GES-T33 moves KitLoot to its one consumer; membranes GES-T37 (E2) and GES-T38 (F2.1) | GES-T34 |
