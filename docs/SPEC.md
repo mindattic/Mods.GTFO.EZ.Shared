@@ -54,6 +54,18 @@ is one pinned, documented version (v22) that all four mods compile in their v22 
 - **S2.1.2 Release the changelog as 22.0.0 and check the docs** — GES-T21 — MS-64
   Acceptance: Given the family release, when it ships, then CHANGELOG's Unreleased section is 22.0.0 and `docs/overview.md` matches the code.
 
+#### F2.2 Family config and sound plumbing — GES-T29 — MS-64
+- **S2.2.1 Config defaults migrate once** — GES-T30 — MS-64
+  Acceptance: Given a mod's (version, section, key, old default) table, when `ConfigDefaults.Migrate` runs after every
+  Bind, then a setting still on its old default moves to the new one once and a player's own value is never touched.
+- **S2.2.2 Host values swap in memory** — GES-T31 — MS-64
+  Acceptance: Given the host's values, when `HostValues.Set` runs, then the mod's shared numeric and bool settings use
+  them in memory, never saved; `Clear` puts the player's own back; the master switch, the migration marker and any
+  sections the mod names stay its own.
+- **S2.2.3 Game sounds and loops** — GES-T32 — MS-64
+  Acceptance: Given an event name, `GameSounds.Play` plays it (a "2D" event only for the local player; a failing event
+  warned once); `LoopSoundSet` keeps a loop running while touched and stops it shortly after; the mod only ticks it.
+
 ## 5. Non-functional requirements
 - Compiles into IL2CPP BepInEx plugins; messages carry a protocol version; no session-long latch-off on one GTFO-API error.
 
@@ -70,3 +82,4 @@ is one pinned, documented version (v22) that all four mods compile in their v22 
 |---|---|---|
 | 2026-11-30 | Specification written from overview, BIBLE, RELEASE, code and ticket history | MAT-T399 |
 | 2026-11-30 | MAT-T462 single-source pass: 0 renamed, 0 buckets dissolved, 0 requires added here (G.EZ-T143 now requires GES-T21 too), 0 platform re-points | MAT-T474 |
+| 2026-11-30 | Build-up comb of Mods.GTFO.EZ.AbsurdMoves (MAT-T484) pulled forward F2.2 (GES-T29 to T32): config defaults, host values and sounds were copied into each family mod | GES-T29 |
