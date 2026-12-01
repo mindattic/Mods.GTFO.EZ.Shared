@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **One scheme for changed config defaults** (GES-T30). `ConfigDefaults.Migrate` takes a mod's table of
+  (version, section, key, old default) and moves settings still on an old default once; it was copied into each mod.
 - **Infinite toggles' team sync only claims "whole team" once the host confirms it** (GES-T14). A
   client's press applies on its own game and says "requested from the host..."; the host's broadcast
   then announces "for the whole team (Name)", and with no answer within 2 s it says the host doesn't
