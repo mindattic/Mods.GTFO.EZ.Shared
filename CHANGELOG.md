@@ -1,6 +1,9 @@
 # Changelog
 
-## Unreleased
+## v22
+
+The family's v22 (22.0.0) release: GTFO.EZ, GTFO.EZ.AbsurdWeapons, GTFO.EZ.AbsurdItems and GTFO.EZ.AbsurdMoves all
+pin this source at 3f4d61a (GES-T20). `SharedOwner.ProtocolVersion` is 2.
 
 - **KitLoot left for GTFO.EZ.AbsurdItems** (GES-T33). Only AbsurdItems compiled it, so it now lives in that mod
   (GAI-T63); a mod that still links `KitLoot.cs` from here must drop the link when it moves its pin.
