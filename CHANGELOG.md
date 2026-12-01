@@ -8,6 +8,11 @@
   0.2 m up but never inside a ceiling just above (AbsurdItems' copy lifted blind, so a blast under a low ceiling hit
   enemies on the floor above). The falloff takes an inner radius (AbsurdItems' Halo falloff; AbsurdWeapons' is the
   inner-radius-0 case). The flash stays in each mod.
+- **Four small family helpers** (GES-T41). `DataBlockCopy.Clone`/`CopyObject` (copied in AbsurdWeapons and
+  AbsurdItems), `OwnPlayer.IsMine` (GTFO.EZ and AbsurdItems, both `LocalPlayerDamage.IsMine`), `NonNegative` with its
+  `Bind` (GTFO.EZ and AbsurdItems) and `ModdedName.Mark`, the `" (!)"` name mark (GTFO.EZ, AbsurdWeapons and
+  AbsurdItems). Every copy read the same, so each is the copies' behaviour unchanged. AbsurdItems' `AtLeastOne` stays
+  in that mod: no sibling has one.
 
 ## v22
 

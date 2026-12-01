@@ -58,6 +58,10 @@ switch to it is that consumer's own debt (GAI-T71, GAI-T72 and their siblings).
   Acceptance: Given a blast under a ceiling just above its center, when `Blast.Damage` runs, then its line of sight
   starts below the ceiling (never 0.2 m blind), enemies it can see take damage with `BlastFalloff.At` falloff, and
   door locks in reach take full damage.
+- **S1.4.2 Four family helpers** — GES-T41 — built. Evidence: `DataBlockCopy.cs`, `OwnPlayer.cs`, `NonNegative.cs`,
+  `ModdedName.cs`.
+  Acceptance: Given a family mod, when it clones a datablock, filters a bot's local damage component, binds a float
+  setting that can't be negative or names its own item, then it calls Shared's one helper and behaves as its old copy.
 
 ### E2. Shared source v22 — GES-T18 — built
 #### F2.1 Every mod pins one documented version — GES-T19 — built
