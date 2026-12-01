@@ -2,15 +2,17 @@
 
 Every tracked source file and the ticket in this repo's tree that accounts for it (MAT-T484; method:
 `mindattic-agent-standard/docs/build-up.md`). Regenerate with
-`powershell -File MindAttic.Agency/shared/buildup/code-ledger.ps1 -Repo Mods.GTFO.EZ.Shared`. Rows marked `assigned`
+`tickets ledger Mods.GTFO.EZ.Shared`. Rows marked `assigned`
 are written by agents and kept on regeneration; a folder row (ending in `/`) covers every file under it.
 
-**Accounted: 7 of 7 files (100%).** Unseated: 0. Unaccounted: 0.
+**Accounted: 9 of 9 files (100%).** Unseated: 0. Unaccounted: 0.
 
 ## Assigned
 
 | Path | Ticket | How | Note |
 |---|---|---|---|
+| `Blast.cs` | GES-T40 | assigned | the family's one grenade blast: damage with falloff, locks, bang and effect (S1.4.1) |
+| `BlastFalloff.cs` | GES-T40 | assigned | the blast's falloff, game-free so tests link it (S1.4.1) |
 | `ConfigDefaults.cs` | GES-T30 | assigned | read: the changed-defaults migration (S2.2.1) |
 | `GameSounds.cs` | GES-T32 | assigned | read: sounds by name and loops (S2.2.3) |
 | `HostValues.cs` | GES-T31 | assigned | read: the in-memory host-value swap (S2.2.2) |
@@ -23,6 +25,8 @@ are written by agents and kept on regeneration; a folder row (ending in `/`) cov
 
 | Path | Status | Ticket | From | Other tickets in its history |
 |---|---|---|---|---|
+| `Blast.cs` | accounted | GES-T40 | assigned |  |
+| `BlastFalloff.cs` | accounted | GES-T40 | assigned |  |
 | `ConfigDefaults.cs` | accounted | GES-T30 | assigned |  |
 | `GameSounds.cs` | accounted | GES-T32 | assigned |  |
 | `HostValues.cs` | accounted | GES-T31 | assigned |  |
