@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **One host-value swap for every mod** (GES-T31). `HostValues` holds the host's settings in memory while in
+  someone else's lobby and puts the player's own back on `Clear`; it was copied into each mod's `HostLevelSettings`.
 - **One scheme for changed config defaults** (GES-T30). `ConfigDefaults.Migrate` takes a mod's table of
   (version, section, key, old default) and moves settings still on an old default once; it was copied into each mod.
 - **Infinite toggles' team sync only claims "whole team" once the host confirms it** (GES-T14). A
