@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **One player for game sounds and loops** (GES-T32). `GameSounds.Play` and `LoopSoundSet` replace the copies of
+  `Sounds`/`LoopSounds` in each mod; a mod keeps only a MonoBehaviour that ticks its set.
 - **One host-value swap for every mod** (GES-T31). `HostValues` holds the host's settings in memory while in
   someone else's lobby and puts the player's own back on `Clear`; it was copied into each mod's `HostLevelSettings`.
 - **One scheme for changed config defaults** (GES-T30). `ConfigDefaults.Migrate` takes a mod's table of
