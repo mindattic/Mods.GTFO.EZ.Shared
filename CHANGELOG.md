@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+- **One grenade blast for the family** (GES-T40). `Blast.Damage`, `Blast.Locks` and `Blast.Show`, with
+  `BlastFalloff.At`, replace the copies of `AreaDamage`, `LockDamage.Radius` and `Explosion` in GTFO.EZ.AbsurdWeapons
+  and GTFO.EZ.AbsurdItems. Taken from AbsurdWeapons' copy, so its ceiling fix comes along: the line of sight starts
+  0.2 m up but never inside a ceiling just above (AbsurdItems' copy lifted blind, so a blast under a low ceiling hit
+  enemies on the floor above). The falloff takes an inner radius (AbsurdItems' Halo falloff; AbsurdWeapons' is the
+  inner-radius-0 case). The flash stays in each mod.
+
 ## v22
 
 The family's v22 (22.0.0) release: GTFO.EZ, GTFO.EZ.AbsurdWeapons, GTFO.EZ.AbsurdItems and GTFO.EZ.AbsurdMoves all

@@ -51,6 +51,14 @@ is one pinned, documented version (v22) that all four mods compile in their v22 
 - **S1.3.1 One message API** — GES-T35 — built. Evidence: bf30b4d (`MessageHelper.cs`).
 - **S1.3.2 Throw-safe network events** — GES-T36 — built. Evidence: 7cb08ed (`RemoteEvents.cs`).
 
+#### F1.4 Family blast and helpers — GES-T39 — in progress
+Code copied across family mods with no owner yet, found by GTFO.EZ.AbsurdItems' comb (R14, R35). Each consumer's
+switch to it is that consumer's own debt (GAI-T71, GAI-T72 and their siblings).
+- **S1.4.1 One family blast** — GES-T40 — built. Evidence: `Blast.cs`, `BlastFalloff.cs`.
+  Acceptance: Given a blast under a ceiling just above its center, when `Blast.Damage` runs, then its line of sight
+  starts below the ceiling (never 0.2 m blind), enemies it can see take damage with `BlastFalloff.At` falloff, and
+  door locks in reach take full damage.
+
 ### E2. Shared source v22 — GES-T18 — built
 #### F2.1 Every mod pins one documented version — GES-T19 — built
 - **S2.1.1 Move every mod's pin to Shared HEAD** — GES-T20 — built. Evidence: all four pin 3f4d61a (G.EZ f806c99, AbsurdWeapons 53f5e6f, AbsurdItems aec2e98, AbsurdMoves 135383e).
@@ -93,3 +101,4 @@ is one pinned, documented version (v22) that all four mods compile in their v22 
 | 2026-11-30 | MAT-T462 single-source pass: 0 renamed, 0 buckets dissolved, 0 requires added here (G.EZ-T143 now requires GES-T21 too), 0 platform re-points | MAT-T474 |
 | 2026-11-30 | Build-up comb of Mods.GTFO.EZ.AbsurdMoves (MAT-T484) pulled forward F2.2 (GES-T29 to T32): config defaults, host values and sounds were copied into each family mod | GES-T29 |
 | 2026-11-30 | Build-up comb (MAT-T484): F1.3 messages and network events filed as built (GES-T34 to T36); debt GES-T33 moves KitLoot to its one consumer; membranes GES-T37 (E2) and GES-T38 (F2.1) | GES-T34 |
+| 2026-12-01 | Build-up comb of Mods.GTFO.EZ.AbsurdItems (MAT-T484) pulled forward F1.4 (GES-T39 to T41): the grenade blast and four small helpers were copied across family mods with no owner; moving copies is not a new shared feature (2.2) | GES-T40 |
