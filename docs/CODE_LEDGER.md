@@ -15,7 +15,6 @@ are written by agents and kept on regeneration; a folder row (ending in `/`) cov
 | `GameSounds.cs` | GES-T32 | assigned | read: sounds by name and loops (S2.2.3) |
 | `HostValues.cs` | GES-T31 | assigned | read: the in-memory host-value swap (S2.2.2) |
 | `InfiniteToggles.cs` | GES-T25 | assigned | the team toggles: health, ammo and their host sync (S1.1.1 to S1.1.4), one feature; classes split by concern inside one file because every consumer includes it by name |
-| `KitLoot.cs` | GES-T33 | assigned | debt: only AbsurdItems compiles it; it leaves for that repo (GAI-T63) |
 | `MessageHelper.cs` | GES-T35 | assigned | one message API for the HUD |
 | `RemoteEvents.cs` | GES-T36 | assigned | throw-safe GTFO-API events |
 | `SharedOwner.cs` | GES-T28 | assigned | R12: history credited GES-T14 (team sync); the file is the newest-copy-owns election and cross-copy state (S1.2.2) |
