@@ -5,7 +5,7 @@ Every tracked source file and the ticket in this repo's tree that accounts for i
 `tickets ledger Mods.GTFO.EZ.Shared`. Rows marked `assigned`
 are written by agents and kept on regeneration; a folder row (ending in `/`) covers every file under it.
 
-**Accounted: 13 of 13 files (100%).** Unseated: 0. Unaccounted: 0.
+**Accounted: 14 of 14 files (100%).** Unseated: 0. Unaccounted: 0.
 
 ## Assigned
 
@@ -22,6 +22,7 @@ are written by agents and kept on regeneration; a folder row (ending in `/`) cov
 | `ModdedName.cs` | GES-T41 | assigned | the " (!)" name mark, game-free (S1.4.2) |
 | `NonNegative.cs` | GES-T41 | assigned | the 0-or-more float setting range (S1.4.2) |
 | `OwnPlayer.cs` | GES-T41 | assigned | own player, not a host bot (S1.4.2) |
+| `PlayerNames.cs` | GES-T43 | assigned | a player's nickname from SNet with the caller's fallback (S1.4.3) |
 | `RemoteEvents.cs` | GES-T36 | assigned | throw-safe GTFO-API events |
 | `SharedOwner.cs` | GES-T28 | assigned | R12: history credited GES-T14 (team sync); the file is the newest-copy-owns election and cross-copy state (S1.2.2) |
 
@@ -40,5 +41,6 @@ are written by agents and kept on regeneration; a folder row (ending in `/`) cov
 | `ModdedName.cs` | accounted | GES-T41 | assigned |  |
 | `NonNegative.cs` | accounted | GES-T41 | assigned |  |
 | `OwnPlayer.cs` | accounted | GES-T41 | assigned |  |
+| `PlayerNames.cs` | accounted | GES-T43 | assigned |  |
 | `RemoteEvents.cs` | accounted | GES-T36 | assigned |  |
 | `SharedOwner.cs` | accounted | GES-T28 | assigned |  |
