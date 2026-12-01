@@ -31,7 +31,6 @@ the Insert/Delete team toggles, on-screen messages and throw-safe GTFO-API event
  InfiniteToggles.cs Insert/Delete, host-confirmed team sync over GTFO-API
  MessageHelper.cs   Show(text, Warden | EventLog | Center | Subtitle, seconds)
  RemoteEvents.cs    Register<T>(name, handler) whose handler cannot throw
- KitLoot.cs         kits as consumables (AbsurdItems only)
 ```
 ### 4.2 Domain nouns
 Owner copy, ProtocolVersion, toggle state, host heartbeat.

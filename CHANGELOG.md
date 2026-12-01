@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **KitLoot left for GTFO.EZ.AbsurdItems** (GES-T33). Only AbsurdItems compiled it, so it now lives in that mod
+  (GAI-T63); a mod that still links `KitLoot.cs` from here must drop the link when it moves its pin.
 - **One player for game sounds and loops** (GES-T32). `GameSounds.Play` and `LoopSoundSet` replace the copies of
   `Sounds`/`LoopSounds` in each mod; a mod keeps only a MonoBehaviour that ticks its set.
 - **One host-value swap for every mod** (GES-T31). `HostValues` holds the host's settings in memory while in
