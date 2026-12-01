@@ -464,7 +464,7 @@ internal static class InfiniteSync
     private static void Flag(ulong lookup, int version)
     {
         if (!FlaggedPeers.Add(lookup)) return;
-        InfiniteToggles.Show($"{PlayerName(lookup)}'s GTFO.* mods are on a different version (team sync v{version}, yours v{SharedOwner.ProtocolVersion}) - infinite health/ammo won't reach them");
+        InfiniteToggles.Show($"{PlayerNames.Of(lookup, "a player")}'s GTFO.* mods are on a different version (team sync v{version}, yours v{SharedOwner.ProtocolVersion}) - infinite health/ammo won't reach them");
     }
 
     private static void Broadcast(byte changed, ulong by) => NetworkAPI.InvokeEvent(StateEvent, MakeState(changed, by));
@@ -591,7 +591,7 @@ internal static class InfiniteSync
     private static string By(ulong lookup)
     {
         if (lookup == 0 || (SNet.LocalPlayer != null && SNet.LocalPlayer.Lookup == lookup)) return "";
-        var name = PlayerName(lookup, "");
+        var name = PlayerNames.Of(lookup, "");
         return name.Length > 0 ? $" ({name})" : "";
     }
 
@@ -600,7 +600,7 @@ internal static class InfiniteSync
     {
         if (missing.Count == 0) return "";
         var names = new List<string>();
-        foreach (var lookup in missing) names.Add(PlayerName(lookup));
+        foreach (var lookup in missing) names.Add(PlayerNames.Of(lookup, "a player"));
         return $" - except {string.Join(", ", names)} (GTFO.* mod missing/outdated)";
     }
 
@@ -613,20 +613,6 @@ internal static class InfiniteSync
         catch (Exception)
         {
             return false;
-        }
-    }
-
-    private static string PlayerName(ulong lookup, string unknown = "a player")
-    {
-        try
-        {
-            return SNet.TryGetPlayer(lookup, out var player) && player != null && !string.IsNullOrWhiteSpace(player.NickName)
-                ? player.NickName
-                : unknown;
-        }
-        catch (Exception)
-        {
-            return unknown;
         }
     }
 }

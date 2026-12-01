@@ -37,6 +37,7 @@ the Insert/Delete team toggles, on-screen messages and throw-safe GTFO-API event
  OwnPlayer.cs       IsMine(Dam_PlayerDamageLocal): your player, not a host bot
  NonNegative.cs     float settings clamped to 0 or more; Bind(config, ...)
  ModdedName.cs      Mark(name) = name + " (!)", game-free
+ PlayerNames.cs     Of(player or lookup, fallback): a nickname for a message
 ```
 ### 4.2 Domain nouns
 Owner copy, ProtocolVersion, toggle state, host heartbeat.

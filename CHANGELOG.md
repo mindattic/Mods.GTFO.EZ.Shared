@@ -13,6 +13,13 @@
   `Bind` (GTFO.EZ and AbsurdItems) and `ModdedName.Mark`, the `" (!)"` name mark (GTFO.EZ, AbsurdWeapons and
   AbsurdItems). Every copy read the same, so each is the copies' behaviour unchanged. AbsurdItems' `AtLeastOne` stays
   in that mod: no sibling has one.
+- **One player-name lookup for the family** (GES-T43). `PlayerNames.Of(player, fallback)` and
+  `PlayerNames.Of(lookup, fallback)` replace `InfiniteSync`'s private `PlayerName` and the copies in GTFO.EZ
+  (`Bots.PlayerName`, `LevelSettingsSync.Name`, `TerminalPingAnywhere.NameOf`), AbsurdWeapons (`GearCycler`),
+  AbsurdItems (`ArtifactBuffs`) and AbsurdMoves (`MovesToggle`). The SNet copies all read the same (blank nickname
+  counts as none, anything throwing gives the fallback); only their fallback word differed, so each caller passes its
+  own. A lookup of 0 gives the fallback (AbsurdMoves' guard). **Every mod compiling `InfiniteToggles.cs` must link
+  `PlayerNames.cs` too when it moves its pin.**
 
 ## v22
 

@@ -62,6 +62,11 @@ switch to it is that consumer's own debt (GAI-T71, GAI-T72 and their siblings).
   `ModdedName.cs`.
   Acceptance: Given a family mod, when it clones a datablock, filters a bot's local damage component, binds a float
   setting that can't be negative or names its own item, then it calls Shared's one helper and behaves as its old copy.
+- **S1.4.3 Family player names** — GES-T43 — built. Evidence: `PlayerNames.cs`; `InfiniteToggles.cs` calls it. Filed
+  under E1 (GES-T24) from GTFO.EZ's comb (R35); each consumer's switch is its own debt (G.EZ-T184, G.AWPN-T282 and
+  their siblings).
+  Acceptance: Given an SNet player or lookup, when a family mod names it in a message, then `PlayerNames.Of` gives its
+  nickname, or the caller's own fallback word when it has none, is blank, is lookup 0 or the lookup throws.
 - **Membrane: the blast and the helpers build as one** — GES-T42 — built. Evidence: the run in its close note (a temp
   copy of AbsurdItems compiling both parts at e50d9b3 beside its own same-named types).
 
@@ -108,3 +113,4 @@ switch to it is that consumer's own debt (GAI-T71, GAI-T72 and their siblings).
 | 2026-11-30 | Build-up comb of Mods.GTFO.EZ.AbsurdMoves (MAT-T484) pulled forward F2.2 (GES-T29 to T32): config defaults, host values and sounds were copied into each family mod | GES-T29 |
 | 2026-11-30 | Build-up comb (MAT-T484): F1.3 messages and network events filed as built (GES-T34 to T36); debt GES-T33 moves KitLoot to its one consumer; membranes GES-T37 (E2) and GES-T38 (F2.1) | GES-T34 |
 | 2026-12-01 | Build-up comb of Mods.GTFO.EZ.AbsurdItems (MAT-T484) pulled forward F1.4 (GES-T39 to T41): the grenade blast and four small helpers were copied across family mods with no owner; moving copies is not a new shared feature (2.2) | GES-T40 |
+| 2026-12-01 | Build-up comb of Mods.GTFO.EZ (MAT-T484) pulled forward S1.4.3 (GES-T43): the SNet player-name lookup was copied into InfiniteToggles, GTFO.EZ (three times) and each Absurd mod; moving copies is not a new shared feature (2.2) | GES-T43 |
