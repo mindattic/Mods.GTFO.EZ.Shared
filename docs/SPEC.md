@@ -51,7 +51,7 @@ is one pinned, documented version (v22) that all four mods compile in their v22 
 - **S1.3.1 One message API** — GES-T35 — built. Evidence: bf30b4d (`MessageHelper.cs`).
 - **S1.3.2 Throw-safe network events** — GES-T36 — built. Evidence: 7cb08ed (`RemoteEvents.cs`).
 
-#### F1.4 Family blast and helpers — GES-T39 — in progress
+#### F1.4 Family blast and helpers — GES-T39 — built
 Code copied across family mods with no owner yet, found by GTFO.EZ.AbsurdItems' comb (R14, R35). Each consumer's
 switch to it is that consumer's own debt (GAI-T71, GAI-T72 and their siblings).
 - **S1.4.1 One family blast** — GES-T40 — built. Evidence: `Blast.cs`, `BlastFalloff.cs`.
@@ -62,6 +62,8 @@ switch to it is that consumer's own debt (GAI-T71, GAI-T72 and their siblings).
   `ModdedName.cs`.
   Acceptance: Given a family mod, when it clones a datablock, filters a bot's local damage component, binds a float
   setting that can't be negative or names its own item, then it calls Shared's one helper and behaves as its old copy.
+- **Membrane: the blast and the helpers build as one** — GES-T42 — built. Evidence: the run in its close note (a temp
+  copy of AbsurdItems compiling both parts at e50d9b3 beside its own same-named types).
 
 ### E2. Shared source v22 — GES-T18 — built
 #### F2.1 Every mod pins one documented version — GES-T19 — built
