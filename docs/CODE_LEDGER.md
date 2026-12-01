@@ -5,7 +5,7 @@ Every tracked source file and the ticket in this repo's tree that accounts for i
 `powershell -File MindAttic.Agency/shared/buildup/code-ledger.ps1 -Repo Mods.GTFO.EZ.Shared`. Rows marked `assigned`
 are written by agents and kept on regeneration; a folder row (ending in `/`) covers every file under it.
 
-**Accounted: 8 of 8 files (100%).** Unseated: 0. Unaccounted: 0.
+**Accounted: 7 of 7 files (100%).** Unseated: 0. Unaccounted: 0.
 
 ## Assigned
 
@@ -28,7 +28,6 @@ are written by agents and kept on regeneration; a folder row (ending in `/`) cov
 | `GameSounds.cs` | accounted | GES-T32 | assigned |  |
 | `HostValues.cs` | accounted | GES-T31 | assigned |  |
 | `InfiniteToggles.cs` | accounted | GES-T25 | assigned |  |
-| `KitLoot.cs` | accounted | GES-T33 | assigned |  |
 | `MessageHelper.cs` | accounted | GES-T35 | assigned |  |
 | `RemoteEvents.cs` | accounted | GES-T36 | assigned |  |
 | `SharedOwner.cs` | accounted | GES-T28 | assigned |  |

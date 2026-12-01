@@ -51,29 +51,29 @@ is one pinned, documented version (v22) that all four mods compile in their v22 
 - **S1.3.1 One message API** — GES-T35 — built. Evidence: bf30b4d (`MessageHelper.cs`).
 - **S1.3.2 Throw-safe network events** — GES-T36 — built. Evidence: 7cb08ed (`RemoteEvents.cs`).
 
-### E2. Shared source v22 — GES-T18 — MS-64
-#### F2.1 Every mod pins one documented version — GES-T19 — MS-64
-- **S2.1.1 Move every mod's pin to Shared HEAD** — GES-T20 — MS-64
+### E2. Shared source v22 — GES-T18 — built
+#### F2.1 Every mod pins one documented version — GES-T19 — built
+- **S2.1.1 Move every mod's pin to Shared HEAD** — GES-T20 — built. Evidence: all four pin 3f4d61a (G.EZ f806c99, AbsurdWeapons 53f5e6f, AbsurdItems aec2e98, AbsurdMoves 135383e).
   Acceptance: Given GTFO.EZ, AbsurdWeapons, AbsurdItems and AbsurdMoves, when built with `build.ps1`, then each pins e428452 (or later) instead of 39b34a4.
-- **S2.1.2 Release the changelog as 22.0.0 and check the docs** — GES-T21 — MS-64
+- **S2.1.2 Release the changelog as 22.0.0 and check the docs** — GES-T21 — built. Evidence: 6e4da6c.
   Acceptance: Given the family release, when it ships, then CHANGELOG's Unreleased section is 22.0.0 and `docs/overview.md` matches the code.
-- **S2.1.3 KitLoot leaves Shared (debt)** — GES-T33 — MS-64. Only AbsurdItems compiles it; it moves there (GAI-T63)
-  before the pins move.
-- **Membrane: the pin and the docs say the same version** — GES-T38 — MS-64.
+- **S2.1.3 KitLoot leaves Shared (debt)** — GES-T33 — built. Evidence: 3f4d61a. Only AbsurdItems compiled it; it moved there (GAI-T63,
+  4098f36) before the pins moved.
+- **Membrane: the pin and the docs say the same version** — GES-T38 — built. Evidence: the pin check in its close note.
 
-#### F2.2 Family config and sound plumbing — GES-T29 — MS-64
-- **S2.2.1 Config defaults migrate once** — GES-T30 — MS-64
+#### F2.2 Family config and sound plumbing — GES-T29 — built
+- **S2.2.1 Config defaults migrate once** — GES-T30 — built
   Acceptance: Given a mod's (version, section, key, old default) table, when `ConfigDefaults.Migrate` runs after every
   Bind, then a setting still on its old default moves to the new one once and a player's own value is never touched.
-- **S2.2.2 Host values swap in memory** — GES-T31 — MS-64
+- **S2.2.2 Host values swap in memory** — GES-T31 — built
   Acceptance: Given the host's values, when `HostValues.Set` runs, then the mod's shared numeric and bool settings use
   them in memory, never saved; `Clear` puts the player's own back; the master switch, the migration marker and any
   sections the mod names stay its own.
-- **S2.2.3 Game sounds and loops** — GES-T32 — MS-64
+- **S2.2.3 Game sounds and loops** — GES-T32 — built
   Acceptance: Given an event name, `GameSounds.Play` plays it (a "2D" event only for the local player; a failing event
   warned once); `LoopSoundSet` keeps a loop running while touched and stops it shortly after; the mod only ticks it.
 
-- **Membrane: the consumed shared source is one thing** — GES-T37 — MS-64. The pinned, documented HEAD carries F2.2.
+- **Membrane: the consumed shared source is one thing** — GES-T37 — built. Evidence: the run in its close note. The pinned, documented HEAD carries F2.2.
 
 ## 5. Non-functional requirements
 - Compiles into IL2CPP BepInEx plugins; messages carry a protocol version; no session-long latch-off on one GTFO-API error.
