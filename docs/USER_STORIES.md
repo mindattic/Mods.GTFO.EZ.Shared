@@ -64,3 +64,7 @@ _Nothing recorded yet._
 | GES-T41 | 2026-12-01 | feature | closed | Shared holds the four helpers the family copies: datablock clone, own-player check, NonNegative, and the ' (!)' name mark | 3010be8 |
 | GES-T42 | 2026-12-01 | feature | closed | The blast (GES-T40) and the four helpers (GES-T41) meet when one consumer links all six Shared files with SharedOwner.cs and builds against both in one assembly: no name clash between them or with a mod's own types, and each API is callable as its handoff names it | run recorded in note; parts GES-T40 004971c, GES-T41 3010be8 |
 | GES-T43 | 2026-12-01 | chore | closed | The family's SNet player-name lookup lives once in Shared, so EZ and the Absurd mods stop carrying copies (pulled forward, R35) | dc25f9e |
+| GES-T44 | 2026-12-01 | feature | open | Config migration, host value swap and game sounds meet in one consumer start (membrane, repair for P2 B3) | — |
+| GES-T45 | 2026-12-03 | chore | open | Commit the regenerated docs/USER_STORIES.md before the workspace reset (MAT-T541) | — |
+| GES-T46 | 2026-12-03 | chore | open | Where a non-epic ticket filed without a parent is seated and flagged, so none enters the plan unseated; move its children to where they really belong | — |
+| GES-T47 | 2026-12-03 | chore | open | Where a non-epic ticket filed without a parent is seated and flagged, so none enters the plan unseated; move its children to where they really belong | — |
