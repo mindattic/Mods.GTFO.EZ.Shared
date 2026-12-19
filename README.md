@@ -1,6 +1,10 @@
 <!-- mindattic:readme-pointer v1 | Generated from MindAttic.Agency/shared/readme-pointer (MAT-T355). The documentation lives on the MindAttic wiki; this repo's former README is docs/overview.md, which the wiki uses as its front page. Edit docs/, not this file. -->
 # Mods.GTFO.EZ.Shared
 
+<!-- mindattic:showcase -->
+**[&#9654; Watch the tour and see screenshots on mindattic.com](https://mindattic.com/projects/mods-gtfo-ez-shared/)**
+<!-- /mindattic:showcase -->
+
 Shared source compiled into every GTFO.EZ-family mod (SharedOwner, InfiniteToggles, MessageHelper, RemoteEvents, KitLoot)
 
 ## [Read the documentation &rarr;](https://mindattic.com/wiki/docs/index.php?title=Mods.GTFO.EZ.Shared)
